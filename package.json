@@ -1,0 +1,23 @@
+{
+  "name": "animated-diagrams",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mermaid 驱动的动画图表引擎 (Remotion + CRT shader)",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render TierCheck out/tier-check.mp4",
+    "still": "remotion still TierCheck out/frame.png",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^1.1.4",
+    "@remotion/cli": "^4.0.272",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.272"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}
