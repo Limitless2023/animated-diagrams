@@ -48,16 +48,21 @@
 
 ## 4. 皮肤词汇（`src/themes.ts` + `ThemeContext`）
 
-3 套调色板：`crtGreen` / `amber` / `ice`。在 composition 外层包：
+4 套调色板：`crtGreen` / `amber` / `ice` / `limix`(LimiX 品牌:深空蓝+信号青+签名橙)。在 composition 外层包：
 
 ```tsx
-<ThemeProvider theme={amber}>
+<ThemeProvider theme={limix}>
   <CrtShader> ... </CrtShader>
 </ThemeProvider>
 ```
 
-说"**换成琥珀色 / 蓝色**"→ 换 `theme` 入参；"**加一套品牌色**"→ 在 `themes.ts` 加一个 `Palette`；
+说"**换成琥珀色 / 蓝色 / LimiX 品牌**"→ 换 `theme` 入参；"**加一套品牌色**"→ 在 `themes.ts` 加一个 `Palette`；
 "**关掉 CRT**"→ 不套 `<CrtShader>`。`CrtShader` 颜色自动跟随当前主题。
+
+**品牌色高亮（accent，"橙=LimiX在场"）**：主题里设 `accent`/`accentBright`/`accentDim`；
+给 `DiagramBoard` 传 `accentNodes={["limix","best"]}` → 这些节点 + trace 追踪点走品牌色（橙），其余走功能色（蓝）。
+说"**把 XX 节点标成 LimiX 品牌色**"就是把它加进 `accentNodes`。
+> LimiX 图集见 `src/compositions/limix/`（复用 `LimixScene` 骨架，一张图一个文件）。
 
 ## 5. 标题卡 & 字幕轨（`src/components/`）
 

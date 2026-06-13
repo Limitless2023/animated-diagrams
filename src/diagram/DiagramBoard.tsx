@@ -28,6 +28,7 @@ interface DiagramBoardProps {
   startFrame?: number;
   stagger?: number;
   trace?: TraceSpec;
+  accentNodes?: string[]; // 品牌色高亮的节点 id (LimiX 规则: 橙=LimiX在场)
   fitWidth: number;
   fitHeight: number;
 }
@@ -37,6 +38,7 @@ export const DiagramBoard: React.FC<DiagramBoardProps> = ({
   startFrame = 12,
   stagger = 9,
   trace,
+  accentNodes,
   fitWidth,
   fitHeight,
 }) => {
@@ -210,18 +212,21 @@ export const DiagramBoard: React.FC<DiagramBoardProps> = ({
             );
           })}
 
-          {/* trace 发光点 */}
+          {/* trace 发光点 (品牌色 = LimiX 在场) */}
           {dot && (
-            <g opacity={dot.opacity} style={{ filter: glow(theme.phosphorBright, 12) }}>
-              <circle cx={dot.x} cy={dot.y} r={9} fill={theme.phosphorBright} />
+            <g
+              opacity={dot.opacity}
+              style={{ filter: glow(theme.accentBright ?? theme.phosphorBright, 14) }}
+            >
+              <circle cx={dot.x} cy={dot.y} r={9} fill={theme.accentBright ?? theme.phosphorBright} />
               <circle
                 cx={dot.x}
                 cy={dot.y}
                 r={16}
                 fill="none"
-                stroke={theme.phosphor}
+                stroke={theme.accent}
                 strokeWidth={2}
-                opacity={0.5}
+                opacity={0.55}
               />
             </g>
           )}
@@ -235,6 +240,7 @@ export const DiagramBoard: React.FC<DiagramBoardProps> = ({
             revealFrame={revealFrameByNode.get(node.id) ?? 0}
             litFrame={litFrameByNode.get(node.id) ?? Infinity}
             frame={frame}
+            accent={accentNodes?.includes(node.id)}
           />
         ))}
       </div>

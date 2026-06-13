@@ -4,7 +4,28 @@ Mermaid 驱动的**动画图表引擎** — 复刻 [Delba 的 Claude Code + Remo
 
 用大白话描述 → Claude 翻译成 Mermaid → 引擎自动布局、逐个揭示节点/连线、沿路径跑发光追踪点，套一层 CRT 显像管滤镜导出视频。支持**多套皮肤**、**标题卡**、**旁白字幕轨**、**时序图**。
 
-## 预览
+## ⭐ LimiX 宇宙第一图集
+
+为 [稳准智能 LimiX](https://stable-ai.cn)（表格数据基础模型）量身打造的一组动画图集。
+采用 **limix 主题**（深空蓝 #0A1430 + 信号青 #00B4E6），并落地品牌核心规则 **「橙 #FF6B35 = LimiX 在场」**——
+所有代表 LimiX 自身的节点与追踪点都是签名橙，其余系统元素是功能蓝。
+
+| ① OldWayVsLimiX · 数周 vs 数秒 | ② ValueFlow · 三段式价值流 |
+|---|---|
+| ![old-vs-limix](docs/limix/old-vs-limix.png) | ![value-flow](docs/limix/value-flow.png) |
+| **③ OneModelEveryTask · 一个模型通吃** | **④ CausalDecision · 从预测到行动** |
+| ![one-model](docs/limix/one-model.png) | ![causal](docs/limix/causal-decision.png) |
+| **⑤ IndustryMap · 5 行业 7 场景** | |
+| ![industry](docs/limix/industry-map.png) | |
+
+```bash
+npx remotion render OldWayVsLimiX out/old-vs-limix.mp4
+npx remotion render OneModelEveryTask out/one-model.mp4   # 1920x1080
+```
+
+> 指标取自 `stable-ai/05-演示产品`（真实 LimiX API 跑通）：设备故障 Acc 91.7% · 电价 R² 0.925 · 燃气 MAPE 2.2% · 换机 89.0% · 工艺 R² 0.766 · 高炉 −15 kg/t · 发券 ROI 3.45×。
+
+## 引擎演示预览
 
 | TierCheck (CRT 绿) | TierCheckAmber (琥珀换肤) |
 |---|---|
@@ -32,6 +53,11 @@ npm run still                    # 导出单帧 PNG 快速验证
 | `TierCheckAmber` | 同图换肤 | **主题系统**（amber） |
 | `AuthFlow` | 登录鉴权流程 | **新图** + **标题卡** + **字幕轨** + ice 蓝 |
 | `ApiSequence` | 带鉴权的 API 请求 | **时序图** + 标题卡 |
+| `OldWayVsLimiX` | 传统 AutoML vs LimiX | limix 主题 + accent 品牌色对比 |
+| `ValueFlow` | LimiX 三段式价值流 | trace + 字幕 + 橙=LimiX在场 |
+| `OneModelEveryTask` | 一个模型通吃 5 类任务 | 放射布局 + 真实指标 (1080p) |
+| `CausalDecision` | 高炉能耗 what-if 寻优 | 因果干预 + trace (1080p) |
+| `IndustryMap` | 5 行业 7 场景全景 | 大终章 (1080p) |
 
 ## 架构
 
@@ -59,7 +85,9 @@ src/
 
 ## 换肤
 
-`src/themes.ts` 里有 3 套调色板：`crtGreen` / `amber` / `ice`。在 composition 外层包 `<ThemeProvider theme={amber}>` 即可换肤；新增主题就在 `themes.ts` 里加一个 `Palette`。
+`src/themes.ts` 里有 4 套调色板：`crtGreen` / `amber` / `ice` / `limix`。在 composition 外层包 `<ThemeProvider theme={limix}>` 即可换肤；新增主题就在 `themes.ts` 里加一个 `Palette`。
+
+**品牌色高亮（accent）**：主题可设 `accent` / `accentBright` / `accentDim`（trace 追踪点 + 高亮节点的颜色）。给 `DiagramBoard` 传 `accentNodes={["limix", ...]}` 即可让指定节点走品牌色——这就是 LimiX「橙=LimiX在场」规则的实现。
 
 ## 怎么加新图 / 和 Agent 协作
 

@@ -13,11 +13,25 @@ const CHAR_W = 12; // 单字符近似宽 (px @ fontSize 22 mono)
 const PAD_X = 40;
 const PAD_Y = 30;
 
-// -- 估算节点尺寸 (按标签行数/最长行) --------------------------
+// CJK(中日韩)字符约一个全角宽 ≈ fontSize；拉丁按 CHAR_W
+function textWidth(line: string): number {
+  let w = 0;
+  for (const ch of line) {
+    const code = ch.codePointAt(0) ?? 0;
+    const isCJK =
+      (code >= 0x2e80 && code <= 0x9fff) || // 部首~CJK 统一表意
+      (code >= 0xf900 && code <= 0xfaff) || // 兼容表意
+      (code >= 0xff00 && code <= 0xffef); // 全角符号
+    w += isCJK ? BASE_FONT : CHAR_W;
+  }
+  return w;
+}
+
+// -- 估算节点尺寸 (按标签行数/最长行, 支持中英混排) --------------
 function measure(label: string, shape: NodeShape): { width: number; height: number } {
   const lines = label.split("\n");
-  const maxChars = Math.max(1, ...lines.map((l) => l.length));
-  let width = Math.max(96, maxChars * CHAR_W + PAD_X);
+  const maxLineW = Math.max(CHAR_W, ...lines.map((l) => textWidth(l)));
+  let width = Math.max(96, maxLineW + PAD_X);
   let height = Math.max(56, lines.length * (BASE_FONT + 8) + PAD_Y);
 
   if (shape === "diamond") {

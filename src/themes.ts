@@ -17,7 +17,12 @@ export interface Palette {
   phosphor: string;
   phosphorDim: string;
   phosphorBright: string;
+
+  // 签名/品牌色 (用于 trace 追踪点 + accentNodes 高亮)
+  // LimiX 规则: 橙=LimiX在场。其余主题留默认即可。
   accent: string;
+  accentDim?: string;
+  accentBright?: string;
 
   // 节点
   nodeFill: string;
@@ -98,7 +103,31 @@ export const ice: Palette = {
   fontSizeSmall: 16,
 };
 
-export const themes = { crtGreen, amber, ice } as const;
+// -- LimiX 品牌主题 (深空蓝 + 信号青, 签名橙=LimiX在场) --------
+// 对齐 DESIGN.md v1.0: 蓝执行 #1877FC / 青 #00B4E6 / 橙 #FF6B35
+export const limix: Palette = {
+  name: "limix",
+  bg: "#0A1430", // 深空蓝
+  bgGlowInner: "#10204A",
+  bgGlowOuter: "#060B1C",
+  phosphor: "#4D95FD", // 功能蓝 (暗底用 blue-400 提亮)
+  phosphorDim: "#2C5AA8",
+  phosphorBright: "#A3C7FE",
+  accent: "#FF6B35", // 签名橙 = LimiX 在场
+  accentDim: "#B84A1E",
+  accentBright: "#FF8C5E",
+  nodeFill: "rgba(24, 60, 130, 0.42)",
+  nodeFillLit: "rgba(40, 100, 200, 0.78)",
+  nodeStroke: "#3C74D6",
+  nodeStrokeLit: "#A3C7FE",
+  edge: "#00B4E6", // 信号青
+  edgeLit: "#A3C7FE",
+  fontMono: MONO,
+  fontSize: 22,
+  fontSizeSmall: 16,
+};
+
+export const themes = { crtGreen, amber, ice, limix } as const;
 export type ThemeName = keyof typeof themes;
 
 // -- 通用发光工具 (全主题共用) -------------------------------
